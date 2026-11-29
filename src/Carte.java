@@ -18,6 +18,7 @@ public class Carte {
             if (a.getNom().equalsIgnoreCase(nom)) {
                 return a.copier();
             }
+
         }
         throw new IllegalArgumentException("« " + nom + " » n'existe pas sur la carte.");
     }
