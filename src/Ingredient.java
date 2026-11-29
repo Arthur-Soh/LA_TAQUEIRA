@@ -14,9 +14,9 @@ public enum Ingredient {
     Fromage("Fromage",0.00);
 
     private final String nom ;
-    private final String prixSupp ;
+    private final double prixSupp ;
 
-    Ingredient(String nom , double prix)
+    Ingredient(String nom , double prixSupp)
     {
         this.nom = nom ;
         this.prixSupp = prixSupp ;
@@ -27,7 +27,7 @@ public enum Ingredient {
         return nom;
     }
 
-    public String getprixSupp() {
+    public double getprixSupp() {
         return prixSupp;
     }
 }

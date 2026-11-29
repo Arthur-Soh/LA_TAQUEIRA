@@ -2,7 +2,7 @@ import java.util.*;
 
 public enum Boisson implements Article {
 
-    COCA33("CocaCola 33CL",4.00,Taille.Petit),
+    COCA33("CocaCola 33CL",3.00,Taille.Petit),
     COCA50("CocaCola 50CL",4.00,Taille.Moyen),
     COCA75("CocaCola 75CL",6.00,Taille.Grand),
     ORANGINA33("ORANGINA 33CL",3.00,Taille.Petit),
