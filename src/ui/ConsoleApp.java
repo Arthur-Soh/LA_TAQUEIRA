@@ -1,5 +1,3 @@
-package ui;
-
 import java.util.Scanner;
 import service.Restaurant;
 
