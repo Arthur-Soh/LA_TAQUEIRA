@@ -2,23 +2,25 @@ import java.util.*;
 
 public enum Boisson implements Article {
 
-    COCA33("CocaCola 33CL",3.00),
-    COCA50("CocaCola 50CL",4.00),
-    COCA75("CocaCola 75CL",6.00),
-    ORANGINA33("ORANGINA 33CL",3.00),
-    ORANGINA50("ORANGINA 50CL",4.00),
-    ORANGINA75("ORANGINA 75CL",6.00),
-    Desperado33("Desperado 33CL",5.00),
-    Desperado50("Desperado 50CL",10.00),
-    Desperado75("Desperado 75CL",15.00);
+    COCA33("CocaCola 33CL",4.00,Taille.Petit),
+    COCA50("CocaCola 50CL",4.00,Taille.Moyen),
+    COCA75("CocaCola 75CL",6.00,Taille.Grand),
+    ORANGINA33("ORANGINA 33CL",3.00,Taille.Petit),
+    ORANGINA50("ORANGINA 50CL",6.00,Taille.Moyen),
+    ORANGINA75("ORANGINA 75CL",6.00,Taille.Grand),
+    Desperado33("Desperado 33CL",5.00,Taille.Petit),
+    Desperado50("Desperado 50CL",10.00,Taille.Moyen),
+    Desperado75("Desperado 75CL",15.00,Taille.Grand);
 
     private final String nom ;
     private final double Prix ;
+    Taille taille ;
 
-    Boisson(String nom ,double Prix)
+    Boisson(String nom ,double Prix,Taille taille)
     {
         this.nom=nom;
         this.Prix = Prix ;
+        this.taille = taille ;
     }
 
     @Override

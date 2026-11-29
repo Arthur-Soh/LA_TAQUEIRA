@@ -1,7 +1,7 @@
 public enum Ingredient {
 
 
-    POULET("Poulet",0.00),
+    POULET("Poulet",6.00),
     OIGNON("Oignon",0.00) ,
     TOMATE ("Tomate",0.00),
     Persil ("Persil",0.00),
