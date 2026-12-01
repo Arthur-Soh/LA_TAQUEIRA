@@ -10,6 +10,7 @@ public class LigneCommande {
         this.quantite = quantite;
     }
 
+    //-------------Getters & Setters--------------
     public Article getArticle() {
         return article;
     }

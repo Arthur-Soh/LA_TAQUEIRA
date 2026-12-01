@@ -12,7 +12,7 @@ public class Carte {
         articles.add(article);
     }
 
-    // Retourne une COPIE de l'article de la carte portant ce nom, prête à être modifiée par un client. */
+    // Retourne une COPIE de l'article de la carte portant ce nom, prête à être modifiée par un client. 
     public Article nouvelExemplaire(String nom) {
         for (Article a : articles) {
             if (a.getNom().equalsIgnoreCase(nom)) {
@@ -22,7 +22,7 @@ public class Carte {
         }
         throw new IllegalArgumentException("« " + nom + " » n'existe pas sur la carte.");
     }
-
+    // Parcourt la liste des articles et retourne uniquement ceux qui appartiennent à la catégorie spécifiée 
     public List<Article> getParCategorie(Categorie categorie) {
         List<Article> resultat = new ArrayList<>();
         for (Article a : articles) {
@@ -32,7 +32,7 @@ public class Carte {
         }
         return resultat;
     }
-
+    // Parcourt la liste des articles et retourne uniquement ceux qui sont des objets de type Menu
     public List<Menu> getMenus() {
         List<Menu> menus = new ArrayList<>();
         for (Article a : articles) {
