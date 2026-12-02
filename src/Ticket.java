@@ -1,13 +1,12 @@
 public class Ticket {
+
     private String nomRestaurant;
     private int numeroTicket;
     private String nomClient;
     private String nomarticles;
     private double total;
 
-
-
-    public Ticket(String nomRestaurant , int numeroTicket, String nomClient , String nomarticles, double total){
+    public Ticket(String nomRestaurant, int numeroTicket, String nomClient, String nomarticles, double total) {
         this.nomRestaurant = nomRestaurant;
         this.numeroTicket = numeroTicket;
         this.nomClient = nomClient;
@@ -15,36 +14,34 @@ public class Ticket {
         this.total = total;
     }
 
-     public String getNomRestaurant() {
+    public String getNomRestaurant() {
         return nomRestaurant;
     }
 
-    public int getNumero() {
-        return numero;
+    public int getNumeroTicket() {
+        return numeroTicket;
     }
 
-    public LocalDateTime getDate() {
-        return date;
+    public String getNomClient() {
+        return nomClient;
     }
 
-    public String getnomClient() {
-        return nomclient;
-    }
-
-    public ModeConsommation getMode() {
-        return mode;
-    }
-
-    public String getArticles() {
-        return articles;
+    public String getNomarticles() {
+        return nomarticles;
     }
 
     public double getTotal() {
         return total;
     }
 
-    public String generer(){
-        return nomRestaurant + numeroTicket + nomClient + nomarticles+ total;
+    // Fabrique le texte du ticket
+    public String generer() {
+        return "===== " + nomRestaurant + " =====\n"
+             + "Ticket n°" + numeroTicket + "\n"
+             + "Client : " + nomClient + "\n"
+             + "-----------------------\n"
+             + nomarticles
+             + "-----------------------\n"
+             + "TOTAL : " + total + " euros\n";
     }
-
 }

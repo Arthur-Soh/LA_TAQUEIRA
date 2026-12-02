@@ -92,11 +92,24 @@ public class Plat extends ProduitCuisine {
         return prixBase + getSupplements();
     }
 
-    @Override
+           @Override
     public List<String> getDetails() {
-        return null ; //  A completer
-    }
+        List<String> details = new ArrayList<>();
 
+        // Les ingrédients ajoutés
+        for (Ingredient i : ajouts.keySet()) {
+            int quantite = ajouts.get(i);
+            details.add("+ " + quantite + " " + i.getNom());
+        }
+
+        // Les ingrédients retirés
+        for (Ingredient i : retraits.keySet()) {
+            int quantite = retraits.get(i);
+            details.add("- " + quantite + " " + i.getNom());
+        }
+
+        return details;
+    }
     @Override
     public Plat copier() {
         Plat copie = new Plat(nom, description, prixBase, composition, supplements);
