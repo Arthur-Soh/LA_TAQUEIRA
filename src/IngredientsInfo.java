@@ -23,6 +23,9 @@ public class IngredientsInfo {
 
         this.quantite = nouvelleQuantite;
     }
+    public int getQuantite() {
+        return quantite;
+    }
 
 
 }
