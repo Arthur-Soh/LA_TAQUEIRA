@@ -1,10 +1,11 @@
-import java.util.ArrayList;
-import java.util.List;
+
+import java.util.*;
 
 public class Menu implements Article {
     private final String nom;
     private final double tarif;
     private final List<ChoixMenu> choix;
+
 
     public Menu(String nom, double tarif, List<ChoixMenu> choix) {
         this.nom = nom;

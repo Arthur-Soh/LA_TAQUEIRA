@@ -49,7 +49,7 @@ public enum Boisson implements Article {
 
     @Override
     public Article copier(){
-        return this ;
+        return this;
     }
 
 

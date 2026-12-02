@@ -27,4 +27,8 @@ public abstract class ProduitCuisine implements Article {
     public List<String> getDetails() {
         return List.of(description);
     }
+
+    public String getDescription() {
+        return description;
+    }
 }

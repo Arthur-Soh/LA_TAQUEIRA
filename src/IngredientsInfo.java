@@ -13,14 +13,19 @@ public class IngredientsInfo {
         return ingredient;
     }
 
-    public int getQuantite()
+    public void setQuantite(int nouvelleQuantite)
     {
+        if (nouvelleQuantite <= 0) {
+            throw new IllegalArgumentException(
+                    "La quantité doit être positive."
+            );
+        }
+
+        this.quantite = nouvelleQuantite;
+    }
+    public int getQuantite() {
         return quantite;
     }
 
-    public void setQuantite(int quantite)
-    {
-        this.quantite = quantite;
 
-    }
 }
