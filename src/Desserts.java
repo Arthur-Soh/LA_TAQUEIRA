@@ -34,7 +34,7 @@ public enum Desserts implements Article {
     @Override
     public List<String> getDetails()
     {
-        return List.of(description);
+        return List.of();
     }
 
     @Override

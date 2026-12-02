@@ -63,6 +63,8 @@ public class Plat extends ProduitCuisine {
         }
     }
 
+
+
     public double getSupplements() {
         double total = 0;
         for (Map.Entry<Ingredient, Integer> e : ajouts.entrySet())
@@ -94,7 +96,38 @@ public class Plat extends ProduitCuisine {
 
     @Override
     public List<String> getDetails() {
-        return null ; //  A completer
+
+        List<String> detailsModifications = new ArrayList<>();
+
+        // Afficher les ingrédients ajoutés en supplément
+        for (Map.Entry<Ingredient, Integer> ajout : ajouts.entrySet()) {
+
+            Ingredient ingredientAjoute = ajout.getKey();
+            int quantiteAjoutee = ajout.getValue();
+
+            double prixTotalSupplement =
+                    ingredientAjoute.getprixSupp() * quantiteAjoutee;
+
+            detailsModifications.add(
+                    String.format("+ %d %s %.2f €",
+                            quantiteAjoutee,
+                            ingredientAjoute.getNom(),
+                            prixTotalSupplement)
+            );
+        }
+
+        // Afficher les ingrédients retirés de la recette
+        for (Map.Entry<Ingredient, Integer> retrait : retraits.entrySet()) {
+
+            Ingredient ingredientRetire = retrait.getKey();
+            int quantiteRetiree = retrait.getValue();
+
+            detailsModifications.add(
+                    "- " + quantiteRetiree + " " + ingredientRetire.getNom()
+            );
+        }
+
+        return detailsModifications;
     }
 
     @Override
