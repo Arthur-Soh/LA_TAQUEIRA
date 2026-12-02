@@ -74,19 +74,24 @@ public class Plat extends ProduitCuisine {
         return total;
     }
 
-    private int quantiteBase(Ingredient ingredient) {
-        for (IngredientsInfo l : composition)
-        {
-            if (l.getIngredient() == ingredient)
-            {
-                return l.getQuantite();
+    private int quantiteBase(Ingredient ingredient)
+    {
+        int total = 0;
+
+        for (IngredientsInfo ligne : composition) {
+            if (ligne.getIngredient() == ingredient) {
+                total += ligne.getQuantite();
             }
         }
-        return 0;
+
+        return total;
     }
 
-    private int quantiteActuelle(Ingredient ingredient) {
-        return quantiteBase(ingredient) + ajouts.getOrDefault(ingredient, 0) - retraits.getOrDefault(ingredient, 0);
+    public int quantiteActuelle(Ingredient ingredient)
+    {
+        return quantiteBase(ingredient)
+                + ajouts.getOrDefault(ingredient, 0)
+                - retraits.getOrDefault(ingredient, 0);
     }
 
     @Override
