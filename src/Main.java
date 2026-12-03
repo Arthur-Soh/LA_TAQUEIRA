@@ -1,56 +1,84 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
 
         Carte carte = new Carte(new ArrayList<>());
 
-        // Liste des ingrédients des tacos . 
-        ArrayList<IngredientsInfo> recette = new ArrayList<>();
-        recette.add(new IngredientsInfo(Ingredient.POULET, 1));
-        recette.add(new IngredientsInfo(Ingredient.Fromage, 1));
-        recette.add(new IngredientsInfo(Ingredient.OIGNON, 1));
-        recette.add(new IngredientsInfo(Ingredient.TOMATE, 1));
-        recette.add(new IngredientsInfo(Ingredient.Sauce, 1));
-
-        // Ingrédients à rajouter ou pas 
+        // Ingrédients que le client peut ajouter en supplément (les mêmes pour tous les tacos)
         ArrayList<Ingredient> supplements = new ArrayList<>();
-        supplements.add(Ingredient.POULET);
-        supplements.add(Ingredient.OIGNON);
-        supplements.add(Ingredient.TOMATE);
-        supplements.add(Ingredient.Persil);
         supplements.add(Ingredient.Guacamole);
         supplements.add(Ingredient.Sauce);
         supplements.add(Ingredient.Piment);
         supplements.add(Ingredient.Citron);
         supplements.add(Ingredient.Nachos);
-        supplements.add(Ingredient.Banane_Frites);
         supplements.add(Ingredient.Fromage);
+        supplements.add(Ingredient.Banane_Frites);
 
-        // Plats
-        carte.ajouter(new Plat("Tacos Poulet", "Tacos au poulet", 8.50, recette, supplements));
-        carte.ajouter(new Plat("Tacos Boeuf", "Tacos au boeuf", 9.00, recette, supplements));
-        carte.ajouter(new Plat("Tacos TAQUEIRA", "Tacos maison", 10.00, recette, supplements));
+        // Plat 1 : Tacos Poulet (sa propre recette)
+        ArrayList<IngredientsInfo> recettePoulet = new ArrayList<>();
+        recettePoulet.add(new IngredientsInfo(Ingredient.POULET, 1));
+        recettePoulet.add(new IngredientsInfo(Ingredient.Fromage, 1));
+        recettePoulet.add(new IngredientsInfo(Ingredient.OIGNON, 1));
+        recettePoulet.add(new IngredientsInfo(Ingredient.TOMATE, 1));
+        recettePoulet.add(new IngredientsInfo(Ingredient.Sauce, 1));
 
-        // Accompagnements
-        carte.ajouter(new ProduitSimple("Frites", "Frites maison", 2.50, Categorie.ACCOMPAGNEMENT));
-        carte.ajouter(new ProduitSimple("Potatoes", "Potatoes epicees", 3.00, Categorie.ACCOMPAGNEMENT));
+        // Plat 2 : Tacos Boeuf
+        ArrayList<IngredientsInfo> recetteBoeuf = new ArrayList<>();
+        recetteBoeuf.add(new IngredientsInfo(Ingredient.BOEUF, 1));
+        recetteBoeuf.add(new IngredientsInfo(Ingredient.Fromage, 1));
+        recetteBoeuf.add(new IngredientsInfo(Ingredient.OIGNON, 1));
+        recetteBoeuf.add(new IngredientsInfo(Ingredient.Persil, 1));
+        recetteBoeuf.add(new IngredientsInfo(Ingredient.Sauce, 1));
 
-        // Desserts
-        carte.ajouter(new ProduitSimple("Churros", "Churros sucres", 3.50, Categorie.DESSERT));
-        carte.ajouter(new ProduitSimple("Flan", "Flan maison", 3.00, Categorie.DESSERT));
-        carte.ajouter(new ProduitSimple("Torta de cielo", "Gateau mexicain", 3.80, Categorie.DESSERT));
+        // Plat 3 : Tacos TAQUEIRA (poulet et boeuf)
+        ArrayList<IngredientsInfo> recetteTaqueira = new ArrayList<>();
+        recetteTaqueira.add(new IngredientsInfo(Ingredient.POULET, 1));
+        recetteTaqueira.add(new IngredientsInfo(Ingredient.BOEUF, 1));
+        recetteTaqueira.add(new IngredientsInfo(Ingredient.Fromage, 2));
+        recetteTaqueira.add(new IngredientsInfo(Ingredient.Sauce, 1));
 
-        //  BOissons 
-        carte.ajouter(new ProduitSimple("CocaCola 33CL", "Coca petit", 3.00, Categorie.BOISSON));
-        carte.ajouter(new ProduitSimple("CocaCola 50CL", "Coca moyen", 4.00, Categorie.BOISSON));
-        carte.ajouter(new ProduitSimple("CocaCola 75CL", "Coca grand", 6.00, Categorie.BOISSON));
-        carte.ajouter(new ProduitSimple("Orangina 33CL", "Orangina petit", 3.00, Categorie.BOISSON));
-        carte.ajouter(new ProduitSimple("Orangina 50CL", "Orangina moyen", 4.00, Categorie.BOISSON));
-        carte.ajouter(new ProduitSimple("Orangina 75CL", "Orangina grand", 6.00, Categorie.BOISSON));
-        carte.ajouter(new ProduitSimple("Jarritos 33CL", "Soda mexicain petit", 3.50, Categorie.BOISSON));
-        carte.ajouter(new ProduitSimple("Jarritos 50CL", "Soda mexicain moyen", 4.50, Categorie.BOISSON));
-        carte.ajouter(new ProduitSimple("Jarritos 75CL", "Soda mexicain grand", 6.50, Categorie.BOISSON));
+        carte.ajouter(new Plat("Tacos Poulet", "Tacos au poulet", 8.50, recettePoulet, supplements));
+        carte.ajouter(new Plat("Tacos Boeuf", "Tacos au boeuf", 9.00, recetteBoeuf, supplements));
+        carte.ajouter(new Plat("Tacos TAQUEIRA", "Tacos maison poulet et boeuf", 10.00, recetteTaqueira, supplements));
+
+        // Accompagnements, desserts, boissons : déjà définis dans leurs enums, on les ajoute tels quels
+        for (Accompagnements a : Accompagnements.values()) {
+            carte.ajouter(a);
+        }
+        for (Desserts d : Desserts.values()) {
+            carte.ajouter(d);
+        }
+        for (Boisson b : Boisson.values()) {
+            carte.ajouter(b);
+        }
+
+        // Menus : les choix autorisés viennent de la carte (à faire APRES avoir rempli la carte)
+        List<Article> boissonsMoyennes = new ArrayList<>();
+        List<Article> boissonsGrandes = new ArrayList<>();
+        for (Boisson b : Boisson.values()) {
+            if (b.getTaille() == Taille.Moyen) {
+                boissonsMoyennes.add(b);
+            }
+            if (b.getTaille() == Taille.Grand) {
+                boissonsGrandes.add(b);
+            }
+        }
+
+
+        List<ChoixMenu> choixClassic = new ArrayList<>();
+        choixClassic.add(new ChoixMenu(Categorie.PLAT, carte.getParCategorie(Categorie.PLAT)));
+        choixClassic.add(new ChoixMenu(Categorie.ACCOMPAGNEMENT, carte.getParCategorie(Categorie.ACCOMPAGNEMENT)));
+        choixClassic.add(new ChoixMenu(Categorie.BOISSON, boissonsMoyennes));
+        carte.ajouter(new Menu("Menu Classic", 12.90, choixClassic));
+
+        List<ChoixMenu> choixMaxi = new ArrayList<>();
+        choixMaxi.add(new ChoixMenu(Categorie.PLAT, carte.getParCategorie(Categorie.PLAT)));
+        choixMaxi.add(new ChoixMenu(Categorie.ACCOMPAGNEMENT, carte.getParCategorie(Categorie.ACCOMPAGNEMENT)));
+        choixMaxi.add(new ChoixMenu(Categorie.BOISSON, boissonsGrandes));
+        choixMaxi.add(new ChoixMenu(Categorie.DESSERT, carte.getParCategorie(Categorie.DESSERT)));
+        carte.ajouter(new Menu("Menu Maxi", 16.90, choixMaxi));
 
         // On lance le menu
         Restaurant restaurant = new Restaurant("La Taqueira", carte);

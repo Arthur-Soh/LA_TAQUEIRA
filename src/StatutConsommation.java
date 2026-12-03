@@ -1,3 +1,6 @@
 public enum StatutConsommation {
-    EN_COURS, VALIDE, ABANDONNEE
+    EN_COURS,
+    VALIDE,
+    SERVIE,
+    ABANDONNEE
 }

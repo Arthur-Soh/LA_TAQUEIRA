@@ -55,8 +55,16 @@ public class Menu implements Article {
     }
 
     @Override
-    public double getPrix() {
-        return tarif;   // prix forfaitaire, indépendant du contenu
+    public double getPrix()
+    {
+        double total = tarif;   // tarif fixe du menu de base
+        for (ChoixMenu c : choix) {
+            // + les suppléments des plats personnalisés (les autres articles sont inclus dans le tarif)
+            if (c.getSelection() instanceof Plat) {
+                total += ((Plat) c.getSelection()).getSupplements();
+            }
+        }
+        return total;
     }
 
     // Details du ChoixMenu

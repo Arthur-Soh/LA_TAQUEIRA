@@ -1,9 +1,5 @@
-
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
+import java.util.*;
 public class Commande {
     private int numero;                    // 0 tant que la commande n'est pas validée
     private final String nomClient;
@@ -20,6 +16,16 @@ public class Commande {
     // Vérifie que la commande est encore en cours, puis ajoute un article avec sa quantité à la commande.
     public void ajouter(Article article, int qte) {
         verifierEnCours();
+        if (article == null) {
+            throw new IllegalArgumentException("Article invalide.");
+        }
+        if (article instanceof Menu) {
+            Menu menu = (Menu) article;
+            if (!menu.estComplet()) {
+                throw new IllegalStateException("Impossible d'ajouter un menu incomplet."
+                );
+            }
+        }
         lignes.add(new LigneCommande(article, qte));
     }
 
@@ -53,15 +59,49 @@ public class Commande {
     //Vérifie que la commande est en cours, lui attribue un numéro et une date, puis change son statut en VALIDE
     public void valider(int numero, LocalDateTime dateHeure) {
         verifierEnCours();
+        if (lignes.isEmpty()) {
+            throw new IllegalStateException(
+                    "Impossible de valider une commande vide."
+            );
+        }
+        for (LigneCommande ligne : lignes) {
+            Article article = ligne.getArticle();
+            if (article instanceof Menu) {
+                Menu menu = (Menu) article;
+                if (!menu.estComplet()) {
+                    throw new IllegalStateException(
+                            "Le menu " + menu.getNom()
+                                    + " est incomplet."
+                    );
+                }
+            }
+        }
+
         this.numero = numero;
         this.dateHeure = dateHeure;
         this.statut = StatutConsommation.VALIDE;
     }
-    
     //Vérifie que la commande est en cours, puis change son statut en ABANDONNEE
     public void abandonner() {
-        verifierEnCours();
+        if (statut != StatutConsommation.EN_COURS
+                && statut != StatutConsommation.VALIDE) {
+
+            throw new IllegalStateException(
+                    "Cette commande ne peut plus être abandonnée."
+            );
+        }
         this.statut = StatutConsommation.ABANDONNEE;
+    }
+    //Commande servie
+    public void marquerServie() {
+
+        if (statut != StatutConsommation.VALIDE) {
+            throw new IllegalStateException(
+                    "Seule une commande validée peut être servie."
+            );
+        }
+
+        statut = StatutConsommation.SERVIE;
     }
     
     // ----------Getters--------------
@@ -85,9 +125,7 @@ public class Commande {
         return statut;
     }
 
-    public List<LigneCommande> getLignes() {
-        return Collections.unmodifiableList(lignes);
-    }
+
 
     //Vérifie que la commande possède le statut EN_COURS et déclenche une exception si elle n'est plus modifiable
     private void verifierEnCours() {
@@ -100,5 +138,8 @@ public class Commande {
         if (index < 0 || index >= lignes.size()) {
             throw new IndexOutOfBoundsException("Ligne inexistante : " + index);
         }
+    }
+    public List<LigneCommande> getLignes() {
+        return Collections.unmodifiableList(lignes);
     }
 }

@@ -13,14 +13,19 @@ public enum Boisson implements Article {
     Desperado75("Desperado 75CL",15.00,Taille.Grand);
 
     private final String nom ;
-    private final double Prix ;
-    Taille taille ;
+    private final double prix ;
+   private final Taille taille ;
 
     Boisson(String nom ,double Prix,Taille taille)
     {
         this.nom=nom;
-        this.Prix = Prix ;
+        this.prix = Prix ;
         this.taille = taille ;
+    }
+
+    public Taille getTaille()
+    {
+        return taille ;
     }
 
     @Override
@@ -32,7 +37,7 @@ public enum Boisson implements Article {
     @Override
     public double getPrix()
     {
-        return Prix ;
+        return prix ;
     }
 
     @Override

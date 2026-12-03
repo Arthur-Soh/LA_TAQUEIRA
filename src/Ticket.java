@@ -36,12 +36,19 @@ public class Ticket {
 
     // Fabrique le texte du ticket
     public String generer() {
+
+        String numero = numeroTicket > 0
+                ? "Ticket n°" + numeroTicket
+                : "Aperçu de commande (non validée)";
+
         return "===== " + nomRestaurant + " =====\n"
-             + "Ticket n°" + numeroTicket + "\n"
-             + "Client : " + nomClient + "\n"
-             + "-----------------------\n"
-             + nomarticles
-             + "-----------------------\n"
-             + "TOTAL : " + total + " euros\n";
+                + numero + "\n"
+                + "Client : " + nomClient + "\n"
+                + "-----------------------\n"
+                + nomarticles
+                + "-----------------------\n"
+                + "TOTAL : "
+                + String.format("%.2f", total)
+                + " euros\n";
     }
 }

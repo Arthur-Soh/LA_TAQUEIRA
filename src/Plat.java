@@ -7,6 +7,7 @@ public class Plat extends ProduitCuisine {
     private final List<Ingredient> supplements;        // ingrédients proposés en supplément
     private final Map<Ingredient, Integer> ajouts = new EnumMap<>(Ingredient.class);
     private final Map<Ingredient, Integer> retraits = new EnumMap<>(Ingredient.class);
+    private final List<String> detailsModifications = new ArrayList<>();
 
     public Plat(String nom, String description, double prixBase,
                 List<IngredientsInfo> composition, List<Ingredient> supplements) {
@@ -74,8 +75,7 @@ public class Plat extends ProduitCuisine {
         return total;
     }
 
-    private int quantiteBase(Ingredient ingredient)
-    {
+    private int quantiteBase(Ingredient ingredient) {
         int total = 0;
 
         for (IngredientsInfo ligne : composition) {
@@ -87,8 +87,7 @@ public class Plat extends ProduitCuisine {
         return total;
     }
 
-    public int quantiteActuelle(Ingredient ingredient)
-    {
+    public int quantiteActuelle(Ingredient ingredient) {
         return quantiteBase(ingredient)
                 + ajouts.getOrDefault(ingredient, 0)
                 - retraits.getOrDefault(ingredient, 0);
@@ -102,37 +101,34 @@ public class Plat extends ProduitCuisine {
     @Override
     public List<String> getDetails() {
 
-        List<String> detailsModifications = new ArrayList<>();
+        List<String> details = new ArrayList<>();
 
-        // Afficher les ingrédients ajoutés en supplément
+        details.add("Composition :");
+
+        for (IngredientsInfo ligne : composition) {
+
+            int quantite = quantiteActuelle(ligne.getIngredient());
+
+            if (quantite > 0) {
+                details.add(
+                        quantite + " x " + ligne.getIngredient().getNom()
+                );
+            }
+        }
+
+        // Ajouter les ingrédients supplémentaires
         for (Map.Entry<Ingredient, Integer> ajout : ajouts.entrySet()) {
 
-            Ingredient ingredientAjoute = ajout.getKey();
-            int quantiteAjoutee = ajout.getValue();
+            Ingredient ingredient = ajout.getKey();
 
-            double prixTotalSupplement =
-                    ingredientAjoute.getprixSupp() * quantiteAjoutee;
-
-            detailsModifications.add(
-                    String.format("+ %d %s %.2f €",
-                            quantiteAjoutee,
-                            ingredientAjoute.getNom(),
-                            prixTotalSupplement)
-            );
+            if (quantiteBase(ingredient) == 0) {
+                details.add(
+                        ajout.getValue() + " x " + ingredient.getNom()
+                );
+            }
         }
 
-        // Afficher les ingrédients retirés de la recette
-        for (Map.Entry<Ingredient, Integer> retrait : retraits.entrySet()) {
-
-            Ingredient ingredientRetire = retrait.getKey();
-            int quantiteRetiree = retrait.getValue();
-
-            detailsModifications.add(
-                    "- " + quantiteRetiree + " " + ingredientRetire.getNom()
-            );
-        }
-
-        return detailsModifications;
+        return details;
     }
 
     @Override

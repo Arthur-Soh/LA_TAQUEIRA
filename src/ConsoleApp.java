@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class ConsoleApp {
 
@@ -68,7 +68,7 @@ public class ConsoleApp {
             System.out.println("2 = Ajouter un article");
             System.out.println("3 = Voir le ticket");
             System.out.println("4 = Valider");
-            int choix = clavier.nextInt();
+            int choix = lireEntier();
             try {
                 if (choix == 1) {
                     for (Categorie cat : Categorie.values()) {
@@ -78,13 +78,20 @@ public class ConsoleApp {
                         }
                     }
                 }
-                if (choix == 2) {
-                    clavier.nextLine();
+                if (choix == 2)
+                {
                     System.out.println("Nom de l'article ?");
-                    Article article = restaurant.getCarte().nouvelExemplaire(clavier.nextLine().trim());
-                    if (article instanceof Plat) personnaliser((Plat) article);
+                    Article article = restaurant.getCarte()
+                            .nouvelExemplaire(clavier.nextLine().trim());
+                    if (article instanceof Plat) {
+                        personnaliser((Plat) article);
+                    }
+                    if (article instanceof Menu) {
+                        personnaliserMenu((Menu) article);
+                    }
                     System.out.println("Quantite ?");
                     commande.ajouter(article, clavier.nextInt());
+
                     System.out.println("Article ajoute.");
                 }
                 if (choix == 3) afficherTicket(commande);
@@ -100,44 +107,106 @@ public class ConsoleApp {
         }
     }
 
+
     // PERSONNALISER UN PLAT
     private void personnaliser(Plat plat) {
         int choix;
+
         do {
             System.out.println("1 = Ajouter un ingredient");
             System.out.println("2 = Retirer un ingredient");
             System.out.println("0 = C'est bon");
+
             choix = clavier.nextInt();
+
             if (choix == 1 || choix == 2) {
                 Ingredient[] liste = Ingredient.values();
+
                 for (int i = 0; i < liste.length; i++) {
                     System.out.println(i + " = " + liste[i].getNom());
                 }
+
                 try {
                     Ingredient ing = liste[clavier.nextInt()];
+
                     if (choix == 1) plat.ajouterSupp(ing, 1);
                     if (choix == 2) plat.retirer(ing, 1);
+
                     System.out.println("OK");
+
                 } catch (Exception e) {
                     System.out.println("Impossible : " + e.getMessage());
                 }
             }
-        } while (choix != 0);
-    }
 
+        } while (choix != 0);
+
+        clavier.nextLine();
+    }
+    //Personnaliser Menu
+    private void personnaliserMenu(Menu menu) {
+
+        System.out.println("Personnalisation du " + menu.getNom());
+
+        for (ChoixMenu choix : menu.getChoix()) {
+
+            System.out.println("\n--- " + choix.getCategorie() + " ---");
+            System.out.println("Veuillez choisir un article :");
+
+            List<Article> autorises = choix.getArticlesAutorises();
+
+            for (Article a : autorises) {
+                System.out.println("- " + a.getNom());
+            }
+
+            boolean valide = false;
+
+            while (!valide) {
+
+                System.out.println("Votre choix : ");
+                String nom = clavier.nextLine().trim();
+
+                try {
+                    Article selection = menu.choisir(
+                            choix.getCategorie(), nom
+                    );
+
+                    if (selection instanceof Plat) {
+                        personnaliser((Plat) selection);
+                    }
+
+                    valide = true;
+
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
+                    System.out.println("Veuillez recommencer.");
+                }
+            }
+        }
+
+        System.out.println("Menu personnalise avec succes !");
+    }
     // Afficher le ticket avec tous les articles commandés .
         private void afficherTicket(Commande commande) {
         String articles = "";
         for (LigneCommande l : commande.getLignes()) {
             articles += l.getQuantite() + " x " + l.getArticle().getNom() + " : " + l.getSousTotal() + " euros\n";
-
-            if (l.getArticle() instanceof Plat) {
-                for (String d : l.getArticle().getDetails()) {
-                    articles += "    " + d + "\n";
-                }
+            for (String d : l.getArticle().getDetails()) {
+                articles += "    " + d + "\n";
             }
         }
         Ticket ticket = new Ticket(restaurant.getNom(), commande.getNumero(), commande.getNomClient(), articles, commande.calculerTotal());
         System.out.println(ticket.generer());
+    }
+
+    private int lireEntier() {
+        while (!clavier.hasNextInt()) {
+            System.out.println("Veuillez entrer un nombre valide.");
+            clavier.nextLine();
+        }
+
+        int valeur = clavier.nextInt();
+        clavier.nextLine();
+        return valeur;
     }
     }

@@ -14,7 +14,7 @@ import java.util.List;
         public void choisir(Article article) {
             boolean autorise = false;
             for (Article a : articlesAutorises) {
-                if (a.getNom().equals(article.getNom())) {
+                if (a.getNom().equalsIgnoreCase(article.getNom())) {
                     autorise = true;
                     break;
                 }
