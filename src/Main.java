@@ -135,7 +135,6 @@ public class Main {
 
         // On lance le menu
         Restaurant restaurant = new Restaurant("La Taqueira", carte);
-        ConsoleApp console = new ConsoleApp(restaurant);
-        console.menuPrincipal();
+        TaqueriaFXApp.lancer(restaurant, args);
     }
 }
