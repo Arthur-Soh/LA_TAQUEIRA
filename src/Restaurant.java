@@ -82,6 +82,20 @@ public class Restaurant {
         return commande;
     }
 
+    public Commande servir(int numero) {
+        java.util.Iterator<Commande> iterator = fileAttente.iterator();
+        while (iterator.hasNext()) {
+            Commande commande = iterator.next();
+            if (commande.getNumero() == numero) {
+                iterator.remove();
+                commande.marquerServie();
+                return commande;
+            }
+        }
+        throw new IllegalArgumentException(
+                "La commande n°" + numero + " n'est pas présente dans la file d'attente.");
+    }
+
     public Commande retrouver(int numero) {
 
         for (Commande commande : commandes) {

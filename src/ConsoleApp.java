@@ -42,7 +42,9 @@ public class ConsoleApp {
                     afficherTicket(restaurant.retrouver(clavier.nextInt()));
                 }
                 if (choix == 3) {
-                    System.out.println("Commande " + restaurant.servirProchaine().getNumero() + " servie");
+                    System.out.println("Numero de la commande a servir ?");
+                    int numero = clavier.nextInt();
+                    System.out.println("Commande " + restaurant.servir(numero).getNumero() + " servie");
                 }
             } catch (Exception e) {
                 System.out.println(e.getMessage());
@@ -156,7 +158,7 @@ public class ConsoleApp {
             List<Article> autorises = choix.getArticlesAutorises();
 
             for (Article a : autorises) {
-                System.out.println("- " + a.getNom());
+                System.out.println("- " + nomAfficheMenu(a));
             }
 
             boolean valide = false;
@@ -167,8 +169,17 @@ public class ConsoleApp {
                 String nom = clavier.nextLine().trim();
 
                 try {
+                    String nomArticle = nom;
+                    if (choix.getCategorie() == Categorie.BOISSON) {
+                        for (Article articleAutorise : autorises) {
+                            if (nomAfficheMenu(articleAutorise).equalsIgnoreCase(nom)) {
+                                nomArticle = articleAutorise.getNom();
+                                break;
+                            }
+                        }
+                    }
                     Article selection = menu.choisir(
-                            choix.getCategorie(), nom
+                            choix.getCategorie(), nomArticle
                     );
 
                     if (selection instanceof Plat) {
@@ -186,17 +197,71 @@ public class ConsoleApp {
 
         System.out.println("Menu personnalise avec succes !");
     }
-    // Afficher le ticket avec tous les articles commandés .
-        private void afficherTicket(Commande commande) {
-        String articles = "";
-        for (LigneCommande l : commande.getLignes()) {
-            articles += l.getQuantite() + " x " + l.getArticle().getNom() + " : " + l.getSousTotal() + " euros\n";
-            for (String d : l.getArticle().getDetails()) {
-                articles += "    " + d + "\n";
-            }
+    private String nomAfficheMenu(Article article) {
+        if (article instanceof Boisson) {
+            String nom = article.getNom();
+            return nom.replaceAll("\\s+\\d+CL$", "");
         }
-        Ticket ticket = new Ticket(restaurant.getNom(), commande.getNumero(), commande.getNomClient(), articles, commande.calculerTotal());
+        return article.getNom();
+    }
+
+    // Afficher le ticket avec les désignations à gauche et les prix à droite.
+    private void afficherTicket(Commande commande) {
+        StringBuilder articles = new StringBuilder();
+
+        for (LigneCommande ligne : commande.getLignes()) {
+            Article article = ligne.getArticle();
+            double prixBaseUnitaire = article.getPrix();
+            List<String> detailsArticle;
+
+            if (article instanceof Plat) {
+                Plat plat = (Plat) article;
+                prixBaseUnitaire = plat.getPrixBase();
+                detailsArticle = plat.getDetails(ligne.getQuantite());
+            } else if (article instanceof Menu) {
+                Menu menu = (Menu) article;
+                prixBaseUnitaire = menu.getTarifBase();
+                detailsArticle = menu.getDetails(ligne.getQuantite());
+            } else {
+                detailsArticle = article.getDetails();
+            }
+
+            ajouterLigneTicket(
+                    articles,
+                    ligne.getQuantite() + " x " + article.getNom(),
+                    String.format(java.util.Locale.FRANCE, "%.2f €", prixBaseUnitaire * ligne.getQuantite())
+            );
+
+            for (String detail : detailsArticle) {
+                if (detail.contains("\t")) {
+                    String[] colonnes = detail.split("\t", 2);
+                    ajouterLigneTicket(articles, colonnes[0], colonnes[1]);
+                } else {
+                    articles.append("    ").append(detail).append("\n");
+                }
+            }
+
+            articles.append("\n");
+        }
+
+        Ticket ticket = new Ticket(
+                restaurant.getNom(),
+                commande.getNumero(),
+                commande.getNomClient(),
+                articles.toString(),
+                commande.calculerTotal(),
+                commande.getDateHeure()
+        );
         System.out.println(ticket.generer());
+    }
+
+    private void ajouterLigneTicket(StringBuilder texte, String designation, String prix) {
+        texte.append(String.format(
+                java.util.Locale.FRANCE,
+                "  %-42s %12s%n",
+                designation,
+                prix
+        ));
     }
 
     private int lireEntier() {
@@ -209,4 +274,4 @@ public class ConsoleApp {
         clavier.nextLine();
         return valeur;
     }
-    }
+}

@@ -14,7 +14,7 @@ public class Menu implements Article {
     }
 
     // Sélectionne, dans la catégorie demandée, l'article portant ce nom. Retourne l'exemplaire choisi (une copie), ce qui permet de le personnaliser ensuite.
-     //
+    //
     public Article choisir(Categorie categorie, String nom) {
         for (ChoixMenu c : choix) {
             if (c.getCategorie() == categorie) {
@@ -32,7 +32,7 @@ public class Menu implements Article {
         throw new IllegalArgumentException("Ce menu ne contient pas de choix « " + categorie + " ».");
     }
 
-   // Verifie (renvoie true) si le choix a ete totalement fait
+    // Verifie (renvoie true) si le choix a ete totalement fait
 
     public boolean estComplet() {
         for (ChoixMenu c : choix) {
@@ -54,6 +54,10 @@ public class Menu implements Article {
         return nom;
     }
 
+    public double getTarifBase() {
+        return tarif;
+    }
+
     @Override
     public double getPrix()
     {
@@ -71,6 +75,11 @@ public class Menu implements Article {
 
     @Override
     public List<String> getDetails() {
+        return getDetails(1);
+    }
+
+    // Transmet la quantité du menu aux plats afin de détailler correctement les suppléments.
+    public List<String> getDetails(int multiplicateur) {
         List<String> details = new ArrayList<>();
         for (ChoixMenu c : choix) {
             Article s = c.getSelection();

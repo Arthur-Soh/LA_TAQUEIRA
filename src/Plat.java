@@ -37,6 +37,11 @@ public class Plat extends ProduitCuisine {
     public void retirer(Ingredient ingredient, int qte) {
         if (qte <= 0) {throw new IllegalArgumentException("La quantité doit être positive.");
         }
+        if ((ingredient == Ingredient.POULET || ingredient == Ingredient.BOEUF)
+                && quantiteBase(ingredient) > 0) {
+            throw new IllegalArgumentException(
+                    "L'ingrédient principal " + ingredient.getNom() + " ne peut pas être retiré.");
+        }
         int dispo = quantiteActuelle(ingredient);
         if (qte > dispo) {throw new IllegalArgumentException("Impossible de retirer " + qte + " " + ingredient.getNom() + " : il n'y en a que " + dispo);
         }
@@ -93,37 +98,49 @@ public class Plat extends ProduitCuisine {
                 - retraits.getOrDefault(ingredient, 0);
     }
 
+    public double getPrixBase() {
+        return prixBase;
+    }
+
     @Override
     public double getPrix() {
         return prixBase + getSupplements();
     }
 
-    @Override
-    public List<String> getDetails() {
+    // Les prix des suppléments sont multipliés par la quantité commandée.
+    public List<String> getDetails(int multiplicateur) {
 
         List<String> details = new ArrayList<>();
 
-        details.add("Composition :");
+        // Composition d'origine : elle reste visible même si le client
+        // a demandé de retirer certains ingrédients.
+        details.add("Composition initiale :");
 
         for (IngredientsInfo ligne : composition) {
-
-            int quantite = quantiteActuelle(ligne.getIngredient());
-
-            if (quantite > 0) {
-                details.add(
-                        quantite + " x " + ligne.getIngredient().getNom()
-                );
-            }
+            details.add(
+                    "    " + ligne.getQuantite() + " x "
+                            + ligne.getIngredient().getNom()
+            );
         }
 
-        // Ajouter les ingrédients supplémentaires
-        for (Map.Entry<Ingredient, Integer> ajout : ajouts.entrySet()) {
+        // Les ajouts et les retraits sont affichés séparément.
+        if (!ajouts.isEmpty() || !retraits.isEmpty()) {
+            details.add("SUPPLÉMENTS / MODIFICATIONS :");
 
-            Ingredient ingredient = ajout.getKey();
-
-            if (quantiteBase(ingredient) == 0) {
+            for (Map.Entry<Ingredient, Integer> ajout : ajouts.entrySet()) {
+                double prix = ajout.getKey().getprixSupp() * ajout.getValue() * multiplicateur;
                 details.add(
-                        ajout.getValue() + " x " + ingredient.getNom()
+                        "    + " + ajout.getValue() + " x "
+                                + ajout.getKey().getNom()
+                                + "\t"
+                                + String.format(Locale.FRANCE, "%.2f €", prix)
+                );
+            }
+
+            for (Map.Entry<Ingredient, Integer> retrait : retraits.entrySet()) {
+                details.add(
+                        "    - " + retrait.getValue() + " x "
+                                + retrait.getKey().getNom()
                 );
             }
         }
