@@ -39,7 +39,7 @@ public class Main {
         supplementsBoeuf.add(Ingredient.Sauce);
         supplementsBoeuf.add(Ingredient.TOMATE);
         supplementsBoeuf.add(Ingredient.OIGNON);
-        supplementsBoeuf.add(Ingredient.Piment);
+        supplementsBoeuf.add(Ingredient.Persil);
         supplementsBoeuf.add(Ingredient.Piment);
         supplementsBoeuf.add(Ingredient.Citron);
         supplementsBoeuf.add(Ingredient.Nachos);
@@ -53,7 +53,7 @@ public class Main {
         supplementsTaqueira.add(Ingredient.Sauce);
         supplementsTaqueira.add(Ingredient.TOMATE);
         supplementsTaqueira.add(Ingredient.OIGNON);
-        supplementsTaqueira.add(Ingredient.Piment);
+        supplementsTaqueira.add(Ingredient.Persil);
         supplementsTaqueira.add(Ingredient.Piment);
         supplementsTaqueira.add(Ingredient.Citron);
         supplementsTaqueira.add(Ingredient.Nachos);
